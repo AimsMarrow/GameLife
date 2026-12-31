@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GameLife — Play, Learn &amp; Create | Interactive Learning Platform</title>
+  <link rel="icon" type="image/png" href="public/Logo.png">
+  <meta name="description"
+    content="GameLife helps learners build strategy and typing skills through browser-based mini-games powered by Python and Pyodide." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="GameLife — Play, Learn &amp; Create" />
+  <meta property="og:description"
+    content="Play Tic-Tac-Toe and Typing Sprint directly in your browser with Python-backed game logic." />
+  <meta property="og:type" content="website" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Organization Schema Placeholder -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "GameLife",
+      "areaServed": "Global",
+      "email": "hello@gamelife.example",
+      "telephone": "+1-000-000-0000"
+    }
+  </script>
+</head>
+
+<body id="top">
+  <!-- Header / Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="wrap nav-row">
+      <a class="brand" href="#top">
+        <img src="public/Logo.png" alt="GameLife Logo" class="logo">
+        <span>GameLife</span>
+      </a>
+
+      <nav class="navlinks" aria-label="Primary navigation">
+        <a href="#top">Home</a>
+        <a href="#about">About</a>
+        <a href="#games">Services</a>
+        <a href="#why-us">Why Choose Us</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="nav-cta" href="#games">Play now ↗</a>
+        <button class="hamburger" id="menu-toggle" type="button" aria-label="Toggle navigation menu"
+          aria-expanded="false" aria-controls="mobile-drawer">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <a href="#top">Home</a>
+      <a href="#about">About</a>
+      <a href="#games">Services &amp; Games</a>
+      <a href="#why-us">Why Choose Us</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+      <a class="btn primary" href="#games">Play now ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero wrap reveal">
+      <div>
+        <div class="kicker"><span></span> LEARN THROUGH PLAY</div>
+        <h1>Think. Play.<br /><span class="gradient">Level up.</span></h1>
+        <p class="hero-copy">
+          A modern learning playground where curious minds sharpen logic, strategy, and typing speed.
+          Jump straight into interactive Python-powered mini-games with zero installs.
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#games">Explore the games &rarr;</a>
+          <a class="btn secondary" href="#about">Discover GameLife</a>
+        </div>
+        <p class="hero-note">✨ Interactive mini-games. Instant browser feedback. Built for Global learners.</p>
+      </div>
+
+      <div class="hero-art" aria-label="Illustration of a colorful game dashboard">
+        <div class="art-glow"></div>
+        <div class="dashboard">
+          <div class="dash-top">
+            <span>YOUR PLAYGROUND</span>
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          </div>
+          <div class="dash-title">A new challenge awaits!</div>
+          <div class="mini-grid">
+            <div class="mini-tile">🧩</div>
+            <div class="mini-tile">⚡</div>
+            <div class="mini-tile">🎯</div>
+            <div class="mini-tile">🎮</div>
+            <div class="mini-tile">🚀</div>
+            <div class="mini-tile">⭐</div>
+          </div>
+          <div class="dash-bottom">
+            <span>Daily progress</span>
+            <span class="progress"><i></i></span>
+            <strong>72%</strong>
+          </div>
+        </div>
+        <div class="float-chip chip-one">🏆 Keep practicing!</div>
+        <div class="float-chip chip-two">💡 Play • Learn • Grow</div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section reveal" id="about">
+      <div class="wrap about-grid">
+        <div>
+          <div class="eyebrow">ABOUT GAMELIFE</div>
+          <h2>Designed for focused, hands-on practice</h2>
+          <p class="lead">
+            GameLife pairs clean web design with real Python execution in the browser via Pyodide.
+            Whether you are an educator, student, or team building daily cognitive habits, every session
+            stays fast, distraction-free, and measurable.
+          </p>
+        </div>
+        <div class="about-highlights">
+          <div class="stat-card">
+            <strong>2+</strong>
+            <span>Live interactive games</span>
+          </div>
+          <div class="stat-card">
+            <strong>0</strong>
+            <span>Downloads or sign-ups required</span>
+          </div>
+          <div class="stat-card">
+            <strong>100%</strong>
+            <span>Client-side privacy</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services & Interactive Game Zone -->
+    <section class="section surface reveal" id="games">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">SERVICES &amp; THE GAME ZONE</div>
+          <h2>Pick your next challenge</h2>
+          <p>
+            Play the flagship GameLife games right below, or explore how our learning modules adapt
+            to classrooms, workshops, and self-paced practice.
+          </p>
+        </div>
+
+        <div id="loading" role="status" aria-live="polite">Preparing the Python game engine…</div>
+
+        <div class="game-grid">
+          <article class="game-card">
+            <div class="game-heading">
+              <div class="game-icon">⭕</div>
+              <div>
+                <h3>Tic-Tac-Toe</h3>
+                <span class="sub-meta">A classic strategy battle</span>
+              </div>
+            </div>
+            <p class="game-sub">
+              Play X against the computer. Think ahead, block winning lines, and test your tactics.
+            </p>
+            <div class="game-meta">
+              <span class="tag">1 player</span>
+              <span class="tag">Strategy</span>
+              <span class="tag">Python powered</span>
+            </div>
+
+            <div class="ttt-layout">
+              <div class="board" id="board" aria-label="Tic tac toe board">
+                <button class="cell" data-index="0" aria-label="Cell 1"></button>
+                <button class="cell" data-index="1" aria-label="Cell 2"></button>
+                <button class="cell" data-index="2" aria-label="Cell 3"></button>
+                <button class="cell" data-index="3" aria-label="Cell 4"></button>
+                <button class="cell" data-index="4" aria-label="Cell 5"></button>
+                <button class="cell" data-index="5" aria-label="Cell 6"></button>
+                <button class="cell" data-index="6" aria-label="Cell 7"></button>
+                <button class="cell" data-index="7" aria-label="Cell 8"></button>
+                <button class="cell" data-index="8" aria-label="Cell 9"></button>
+              </div>
+              <div class="side-stats">
+                <div>
+                  <div class="stat-label">Your mark</div>
+                  <div class="stat-value accent-purple">X</div>
+                </div>
+                <div>
+                  <div class="stat-label">Computer</div>
+                  <div class="stat-value accent-cyan">O</div>
+                </div>
+                <div>
+                  <div class="stat-label">Rounds</div>
+                  <div class="stat-value" id="rounds">0</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="status" id="ttt-status" aria-live="polite">Your turn! Choose a square.</div>
+            <div class="game-controls">
+              <button class="small-btn primary" id="ttt-reset" type="button" disabled>↻ New round</button>
+            </div>
+          </article>
+
+          <article class="game-card">
+            <div class="game-heading">
+              <div class="game-icon">⌨️</div>
+              <div>
+                <h3>Typing Sprint</h3>
+                <span class="sub-meta">Race against the clock</span>
+              </div>
+            </div>
+            <p class="game-sub">
+              Type the sentence accurately before the timer runs out. Net/Gross WPM and accuracy are computed in Python.
+            </p>
+            <div class="game-meta">
+              <span class="tag">60 seconds</span>
+              <span class="tag">Speed test</span>
+              <span class="tag">Python powered</span>
+            </div>
+
+            <div class="typing-box">
+              <div class="quote-top">
+                <div class="quote-controls">
+                  <div class="quote-label">TYPE THIS SENTENCE</div>
+                  <select id="typing-pack" class="pack-select" aria-label="Prompt pack">
+                    <option value="standard">Standard</option>
+                    <option value="code">Code</option>
+                    <option value="focus">Focus</option>
+                  </select>
+                </div>
+                <button class="small-btn light" id="typing-next" type="button">Next prompt</button>
+              </div>
+
+              <div class="progress typing-bar"><i id="typing-progress" style="width:0%"></i></div>
+              <div class="prompt" id="typing-prompt" aria-live="polite"></div>
+
+              <textarea id="typing-input" placeholder="Click “Start typing” and type the prompt above…" disabled
+                spellcheck="false" autocorrect="off" autocapitalize="off"></textarea>
+
+              <div class="typing-stats">
+                <div class="typing-stat"><strong id="timer">60</strong><span>SECONDS</span></div>
+                <div class="typing-stat"><strong id="wpm">0</strong><span>NET WPM</span></div>
+                <div class="typing-stat"><strong id="gross-wpm">0</strong><span>GROSS WPM</span></div>
+                <div class="typing-stat"><strong id="accuracy">100%</strong><span>ACCURACY</span></div>
+                <div class="typing-stat"><strong id="words-progress">0/0</strong><span>WORDS</span></div>
+                <div class="typing-stat"><strong id="best-wpm">0</strong><span>BEST WPM</span></div>
+              </div>
+
+              <div class="status" id="typing-status" aria-live="polite">Ready when you are.</div>
+
+              <div class="typing-actions">
+                <button class="small-btn primary" id="typing-start" type="button" disabled>Start typing</button>
+                <button class="small-btn light" id="typing-pause" type="button" disabled>Pause</button>
+                <button class="small-btn light" id="typing-reset" type="button" disabled>Restart</button>
+              </div>
+            </div>
+            <p class="note">
+              Your timer starts when you press “Start typing”. Results are calculated by Python in your browser.
+            </p>
+          </article>
+        </div>
+
+        <div class="services-catalog">
+          <div class="service-item">
+            <h3>Interactive Logic Labs</h3>
+            <p>Turn-based puzzles that reinforce pattern recognition and decision trees.</p>
+          </div>
+          <div class="service-item">
+            <h3>Typing &amp; Fluency Drills</h3>
+            <p>Timed sprints with real-time WPM and character-level accuracy tracking.</p>
+          </div>
+          <div class="service-item">
+            <h3>Classroom &amp; Workshop Kits</h3>
+            <p>Ready-to-run browser activities with zero student account setup.</p>
+          </div>
+          <div class="service-item">
+            <h3>Custom Challenge Packs</h3>
+            <p>Tailored prompts, rulesets, and branding for schools or teams.</p>
+          </div>
+          <div class="service-item">
+            <h3>Python-in-Browser Demos</h3>
+            <p>Educational showcases demonstrating Pyodide alongside modern UI.</p>
+          </div>
+          <div class="service-item">
+            <h3>Progress &amp; Round Tracking</h3>
+            <p>Lightweight session feedback to encourage consistent daily practice.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="section reveal" id="why-us">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">WHY CHOOSE US</div>
+          <h2>More than just games</h2>
+          <p>Every session blends approachable design with real computational logic.</p>
+        </div>
+        <div class="features">
+          <div class="feature">
+            <div class="feature-icon">🧠</div>
+            <h3>Think strategically</h3>
+            <p>Plan your moves, recognize patterns, and make thoughtful decisions.</p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">⚡</div>
+            <h3>Build quick skills</h3>
+            <p>Practice typing accurately while gradually improving your speed.</p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">🌱</div>
+            <h3>Learn by doing</h3>
+            <p>Experiment, make mistakes, and discover how small improvements add up.</p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">🐍</div>
+            <h3>Real Python logic</h3>
+            <p>Game state and scoring run via Pyodide rather than hardcoded stubs.</p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">📱</div>
+            <h3>Responsive everywhere</h3>
+            <p>Layouts adapt cleanly from mobile phones to widescreen desktops.</p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">🛠️</div>
+            <h3>Easy to customize</h3>
+            <p>Separated HTML, CSS, and JS files make branding and extension straightforward.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section surface reveal" id="how">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">HOW IT WORKS</div>
+          <h2>Four technologies, one experience</h2>
+          <p>
+            HTML structures the page, CSS styles the interface, JavaScript bridges DOM events, and
+            Python runs the game rules inside your browser via Pyodide.
+          </p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">01</span>
+            <h3>Open &amp; Boot</h3>
+            <p>Pyodide initializes the Python runtime once your page loads.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">02</span>
+            <h3>Pick a Mode</h3>
+            <p>Choose Tic-Tac-Toe for tactics or Typing Sprint for speed.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">03</span>
+            <h3>Play &amp; Measure</h3>
+            <p>Every move and keystroke updates rounds, WPM, and accuracy live.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section reveal" id="testimonials">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">TESTIMONIALS</div>
+          <h2>Feedback from learners &amp; educators</h2>
+          <p>Placeholder quotes—replace with verified reviews before publishing.</p>
+        </div>
+        <div class="testimonials-grid">
+          <blockquote class="quote-card">
+            <p>“Great warm-up activity before coding sessions. Students like seeing Python run right in the tab.”</p>
+            <footer><strong>Alex Rivera</strong> — Workshop Facilitator</footer>
+          </blockquote>
+          <blockquote class="quote-card">
+            <p>“Clean layout, zero clutter, and the 60-second sprint makes it easy to track accuracy.”</p>
+            <footer><strong>Priya Nair</strong> — Self-Taught Developer</footer>
+          </blockquote>
+          <blockquote class="quote-card">
+            <p>“Having Tic-Tac-Toe and typing drills together keeps short breaks productive.”</p>
+            <footer><strong>Samira Haddad</strong> — Curriculum Coordinator</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section surface reveal" id="faq">
+      <div class="wrap faq-wrap">
+        <div class="section-head">
+          <div class="eyebrow">FAQ</div>
+          <h2>Common questions</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              Do I need to install Python to play?
+              <span>+</span>
+            </button>
+            <div class="faq-a" hidden>
+              No. GameLife loads Pyodide from a CDN so Python executes directly inside modern browsers.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              Why does the game engine take a moment on first load?
+              <span>+</span>
+            </button>
+            <div class="faq-a" hidden>
+              The WebAssembly Python runtime is fetched once and cached by your browser for faster subsequent visits.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              How are Net WPM and accuracy calculated?
+              <span>+</span>
+            </button>
+            <div class="faq-a" hidden>
+              Typing Sprint uses standard 5-character word equivalents over elapsed seconds and penalizes typos in Net
+              WPM.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              Can I add more sentences or games?
+              <span>+</span>
+            </button>
+            <div class="faq-a" hidden>
+              Yes. Extend the Python engine inside <code>script.js</code> and add matching controls in
+              <code>index.html</code>.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              Does GameLife work on mobile devices?
+              <span>+</span>
+            </button>
+            <div class="faq-a" hidden>
+              Yes. The grid and navigation collapse into a responsive mobile layout with a slide-down menu.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              Is my typing data sent to a server?
+              <span>+</span>
+            </button>
+            <div class="faq-a" hidden>
+              No. Gameplay runs locally in your browser; only the contact form is wired for your own backend or form
+              handler.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section reveal" id="contact">
+      <div class="wrap contact-grid">
+        <div>
+          <div class="eyebrow">CONTACT</div>
+          <h2>Start a conversation</h2>
+          <p class="lead">
+            Questions about classroom licensing, custom prompts, or embedding GameLife? Send a note.
+          </p>
+          <ul class="contact-details">
+            <li><strong>Phone:</strong> <a href="tel:+10000000000">[ENTER PHONE NUMBER]</a></li>
+            <li><strong>WhatsApp:</strong> <a href="https://wa.me/10000000000" target="_blank" rel="noopener">[ENTER
+                WHATSAPP NUMBER]</a></li>
+            <li><strong>Email:</strong> <a href="mailto:hello@gamelife.example">[ENTER EMAIL]</a></li>
+            <li><strong>Address:</strong> [ENTER ADDRESS — Global]</li>
+          </ul>
+        </div>
+
+        <form class="contact-form" id="contact-form" novalidate>
+          <label>
+            Name
+            <input type="text" name="name" required placeholder="Your name" />
+          </label>
+          <label>
+            Phone Number
+            <input type="tel" name="phone" placeholder="+1 555 0199" />
+          </label>
+          <label>
+            Email
+            <input type="email" name="email" required placeholder="you@example.com" />
+          </label>
+          <label>
+            Message
+            <textarea name="message" rows="4" required placeholder="How can we help?"></textarea>
+          </label>
+          <button class="btn primary" type="submit">Send message</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="cta-banner reveal">
+      <div class="wrap cta-inner">
+        <div>
+          <h2>Ready for another round?</h2>
+          <p>Jump back into the game zone or reach out to tailor GameLife for your audience.</p>
+        </div>
+        <div class="hero-actions">
+          <a class="btn primary" href="#games">Play now</a>
+          <a class="btn secondary" href="#contact">Contact us</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand footer-brand" href="#top">
+          <img src="public/Logo.png" alt="GameLife Logo" class="logo">
+          GameLife
+        </a>
+        <p>Made for curious minds. Interactive learning games powered by HTML, CSS, JS, and Python.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <a href="#about">About</a>
+        <a href="#why-us">Why Choose Us</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <a href="#games">Tic-Tac-Toe</a>
+        <a href="#games">Typing Sprint</a>
+        <a href="#how">How It Works</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>hello@gamelife.example</p>
+        <p>Global • Browser-based</p>
+        <div class="socials" aria-label="Social links">
+          <a href="#top" aria-label="Website">🌐</a>
+          <a href="#contact" aria-label="Email">✉️</a>
+        </div>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>© 2026 GameLife. All rights reserved.</span>
+      <a class="back-to-top" id="back-to-top" href="#top" aria-label="Back to top">↑ Top</a>
+    </div>
+  </footer>
+
+  <!-- Floating Quick Actions (update href numbers to enable) -->
+  <div class="floating-actions" aria-label="Quick contact actions">
+    <a class="float-btn call" href="tel:+10000000000" aria-label="Call GameLife">📞</a>
+    <a class="float-btn wa" href="https://wa.me/10000000000" target="_blank" rel="noopener"
+      aria-label="WhatsApp GameLife">💬</a>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
